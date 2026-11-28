@@ -285,6 +285,19 @@ app.post('/api/bookmarks', async (req, res) => {
   }
 });
 
+// GET /api/bookmarks/:id — get single bookmark
+app.get('/api/bookmarks/:id', (req, res) => {
+  const { id } = req.params;
+  const bookmark = db.prepare('SELECT id, category_id, url, title, image, created_at FROM bookmarks WHERE id = ?').get(Number(id)) as BookmarkRow | undefined;
+
+  if (!bookmark) {
+    res.status(404).json({ error: 'Bookmark not found' });
+    return;
+  }
+
+  res.json(bookmark);
+});
+
 // DELETE /api/bookmarks/:id — delete bookmark
 app.delete('/api/bookmarks/:id', (req, res) => {
   const { id } = req.params;
