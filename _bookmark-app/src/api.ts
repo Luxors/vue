@@ -4,7 +4,11 @@ import { useAuthStore } from './stores/auth.store';
 export const API_ROUTES = {
   profile: 'profile',
   categories: 'categories',
-  bookmarks: (id: number) => `categories/${id}/bookmarks`,
+  bookmarks: {
+    getAll: (id: number) => `categories/${id}/bookmarks`,
+    get: (id: number) => `bookmarks/${id}`,
+    delete: (id: number) => `bookmarks/${id}`,
+  },
   auth: {
     login: 'auth/login',
     profile: 'auth/profile',

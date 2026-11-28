@@ -33,12 +33,12 @@ watch(
 <template>
   <CategoryHeader v-if="category" :category="category" />
   <div>
-    <BookmarkCard :id="1" title="string" url="hsafsjfd" />
-    <div v-if="bookmarkStore.bookmarks.length">
+    <div v-if="bookmarkStore.bookmarks.length" class="category__bookmarks">
       <BookmarkCard
         v-for="bookmark in bookmarkStore.bookmarks"
         :key="bookmark.id"
         :id="bookmark.id"
+        :category_id="bookmark.category_id"
         :title="bookmark.title"
         :url="bookmark.url"
       />
@@ -46,4 +46,10 @@ watch(
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+.category__bookmarks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+</style>

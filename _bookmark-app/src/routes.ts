@@ -27,6 +27,11 @@ export const router = createRouter({
           path: ':alias',
           component: () => import('@/views/CategoryView.vue'),
         },
+        {
+          path: ':category/:bookmark',
+          name: 'bookmark',
+          component: () => import('@/views/BookmarkView.vue'),
+        },
       ],
     },
   ],
