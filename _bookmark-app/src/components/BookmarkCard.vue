@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Bookmark } from '@/types';
 
+import defaultBookmarkImage from '@/assets/images/bookmark.jpg';
 import IconTrash from '@/components/IconTrash.vue';
 import IconLink from '@/components/IconLink.vue';
 import BaseButton from '@/components/BaseButton.vue';
@@ -10,7 +11,7 @@ const { id, title, image, url } = defineProps<Bookmark>();
 
 <template>
   <article class="bookmark-card">
-    <img :src="image" :alt="title" class="bookmark-card__image" />
+    <img :src="image || defaultBookmarkImage" :alt="title" class="bookmark-card__image" />
     <h4 class="bookmark-card__title">{{ title }}</h4>
     <footer class="bookmark-card__footer">
       <BaseButton bordered>
