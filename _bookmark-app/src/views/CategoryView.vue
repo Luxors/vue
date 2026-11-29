@@ -8,6 +8,7 @@ import { useCategoryStore } from '@/stores/categories.store.ts';
 import { useBookmarkStore } from '@/stores/bookmark.store.ts';
 
 import CategoryHeader from '@/components/CategoryHeader.vue';
+import BookmarkSort from '@/components/BookmarkSort.vue';
 import BookmarkCard from '@/components/BookmarkCard.vue';
 
 const route = useRoute();
@@ -33,6 +34,7 @@ watch(
 <template>
   <CategoryHeader v-if="category" :category="category" />
   <div>
+    <BookmarkSort option="date" />
     <div v-if="bookmarkStore.bookmarks.length" class="category__bookmarks">
       <BookmarkCard
         v-for="bookmark in bookmarkStore.bookmarks"
