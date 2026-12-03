@@ -20,11 +20,19 @@ const category = computed<Category | undefined>(() => {
   return typeof alias === 'string' ? categoryStore.getCategoryByAlias(alias) : undefined;
 });
 
+function sortBookmarks(sort: string) {
+  bookmarkStore.activeSort = sort;
+
+  if (category.value) {
+    bookmarkStore.fetchBookmarks(category.value.id, bookmarkStore.activeSort);
+  }
+}
+
 watch(
   category,
   (newCategory) => {
     if (newCategory?.id !== undefined) {
-      bookmarkStore.fetchBookmarks(newCategory.id);
+      bookmarkStore.fetchBookmarks(newCategory.id, bookmarkStore.activeSort);
     }
   },
   { immediate: true },
@@ -34,7 +42,7 @@ watch(
 <template>
   <CategoryHeader v-if="category" :category="category" />
   <div>
-    <BookmarkSort option="date" />
+    <BookmarkSort :option="bookmarkStore.activeSort" @sort="sortBookmarks" />
     <div v-if="bookmarkStore.bookmarks.length" class="category__bookmarks">
       <BookmarkCard
         v-for="bookmark in bookmarkStore.bookmarks"

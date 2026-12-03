@@ -8,9 +8,12 @@ import { API_ROUTES, client } from '@/api';
 export const useBookmarkStore = defineStore('bookmarks', () => {
   const bookmarks = ref<Bookmark[]>([]);
   const bookmark = ref<Bookmark | null>(null);
+  const activeSort = ref<string>('date');
 
-  async function fetchBookmarks(categoryId: number) {
-    const { data } = await client().get<Bookmark[]>(API_ROUTES.bookmarks.getAll(categoryId));
+  async function fetchBookmarks(categoryId: number, sort: string) {
+    const { data } = await client().get<Bookmark[]>(API_ROUTES.bookmarks.getAll(categoryId), {
+      params: { sort },
+    });
     bookmarks.value = data;
   }
 
@@ -22,12 +25,13 @@ export const useBookmarkStore = defineStore('bookmarks', () => {
 
   async function deleteBookmark(id: number, categoryId: number) {
     await client().delete<Bookmark[]>(API_ROUTES.bookmarks.delete(id));
-    fetchBookmarks(categoryId);
+    fetchBookmarks(categoryId, activeSort.value);
   }
 
   return {
     bookmarks,
     bookmark,
+    activeSort,
     fetchBookmarks,
     getBookmark,
     deleteBookmark,

@@ -1,6 +1,10 @@
 <script setup lang="ts">
 const { option } = defineProps<{ option: string }>();
 
+const emit = defineEmits<{
+  (e: 'sort', option: string): void;
+}>();
+
 const SORT_OPTIONS = [
   { option: 'date', name: 'By date' },
   { option: 'title', name: 'By title' },
@@ -15,6 +19,7 @@ const SORT_OPTIONS = [
       type="button"
       class="bookmark-sort__item"
       :class="option === item.option ? 'bookmark-sort__item--active' : ''"
+      @click="emit('sort', item.option)"
     >
       {{ item.name }}
     </button>
@@ -24,12 +29,13 @@ const SORT_OPTIONS = [
 <style scoped>
 .bookmark-sort {
   display: flex;
-  gap: 0.5rem;
+  gap: 1rem;
   margin-top: 1rem;
   margin-bottom: 2rem;
 }
 
 .bookmark-sort__item {
+  padding-inline: 0;
   font-size: 1rem;
   color: var(--color-disabled);
   background-color: transparent;
