@@ -23,6 +23,14 @@ export const useBookmarkStore = defineStore('bookmarks', () => {
     return data;
   }
 
+  async function addBookmark(title: string, category_id: number) {
+    const { data } = await client().post<Bookmark>(API_ROUTES.bookmarks.create, {
+      title,
+      category_id,
+    });
+    bookmarks.value.push(data);
+  }
+
   async function deleteBookmark(id: number, categoryId: number) {
     await client().delete<Bookmark[]>(API_ROUTES.bookmarks.delete(id));
     fetchBookmarks(categoryId, activeSort.value);
@@ -34,6 +42,7 @@ export const useBookmarkStore = defineStore('bookmarks', () => {
     activeSort,
     fetchBookmarks,
     getBookmark,
+    addBookmark,
     deleteBookmark,
   };
 });

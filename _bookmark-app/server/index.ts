@@ -2,7 +2,6 @@ import express from 'express';
 import cors from 'cors';
 import jwt from 'jsonwebtoken';
 import { DatabaseSync } from 'node:sqlite';
-import ogs from 'open-graph-scraper';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -245,28 +244,17 @@ app.get('/api/categories/:id/bookmarks', (req, res) => {
   res.json(rows);
 });
 
-// POST /api/bookmarks — create bookmark (with automatic OpenGraph parsing)
-app.post('/api/bookmarks', async (req, res) => {
-  const { category_id, url } = req.body as { category_id?: number; url?: string };
+// POST /api/bookmarks — create bookmark
+app.post('/api/bookmarks', (req, res) => {
+  const { category_id, title } = req.body as { category_id?: number; title?: string };
 
-  if (!category_id || !url) {
-    res.status(400).json({ error: 'Fields category_id and url are required' });
+  if (!category_id || !title) {
+    res.status(400).json({ error: 'Fields category_id and title are required' });
     return;
   }
 
-  // Parse OpenGraph metadata from the URL
-  let title = url;
-  let image = '';
-
-  try {
-    const { result } = await ogs({ url });
-    if (result.ogTitle) title = result.ogTitle;
-    if (result.ogImage && result.ogImage.length > 0) {
-      image = result.ogImage[0].url;
-    }
-  } catch {
-    // If parsing failed — keep url as title
-  }
+  const url = '';
+  const image = '';
 
   try {
     const result = db

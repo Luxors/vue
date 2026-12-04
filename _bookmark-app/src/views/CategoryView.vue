@@ -10,6 +10,7 @@ import { useBookmarkStore } from '@/stores/bookmark.store.ts';
 import CategoryHeader from '@/components/CategoryHeader.vue';
 import BookmarkSort from '@/components/BookmarkSort.vue';
 import BookmarkCard from '@/components/BookmarkCard.vue';
+import BookmarkAdd from '@/components/BookmarkAdd.vue';
 
 const route = useRoute();
 const categoryStore = useCategoryStore();
@@ -52,6 +53,7 @@ watch(
         :title="bookmark.title"
         :url="bookmark.url"
       />
+      <BookmarkAdd v-if="category" :category_id="category.id" />
     </div>
   </div>
 </template>

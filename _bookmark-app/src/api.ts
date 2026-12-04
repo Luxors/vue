@@ -7,6 +7,7 @@ export const API_ROUTES = {
   bookmarks: {
     getAll: (id: number) => `categories/${id}/bookmarks`,
     get: (id: number) => `bookmarks/${id}`,
+    create: 'bookmarks',
     delete: (id: number) => `bookmarks/${id}`,
   },
   auth: {
