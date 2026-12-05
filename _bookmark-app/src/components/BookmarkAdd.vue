@@ -31,7 +31,7 @@ function addBookmark() {
   <article class="bookmark-add">
     <div class="bookmark-add__inner">
       <div v-show="isAddingVisible" class="bookmark-add__form">
-        <BaseInput v-model="newBookmarkTitle" placeholder="Bookmark title" />
+        <BaseInput v-model="newBookmarkTitle" placeholder="Bookmark title" is-focused />
         <BaseButton @click="addBookmark()">
           <template #icon>
             <IconCheck />

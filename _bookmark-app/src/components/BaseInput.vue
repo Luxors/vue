@@ -1,9 +1,21 @@
 <script setup lang="ts">
+import { useTemplateRef, onMounted } from 'vue';
+
 const data = defineModel<string>();
+
+const { isFocused = false } = defineProps<{ isFocused?: boolean }>();
+
+const input = useTemplateRef<HTMLInputElement | null>('input');
+
+onMounted(() => {
+  if (isFocused && input.value) {
+    input.value.focus();
+  }
+});
 </script>
 
 <template>
-  <input v-model="data" type="text" class="base-input" />
+  <input ref="input" v-model="data" type="text" class="base-input" />
 </template>
 
 <style scoped>
@@ -17,5 +29,9 @@ const data = defineModel<string>();
 
 .base-input::placeholder {
   color: var(--color-disabled);
+}
+
+.base-input:focus {
+  border-bottom: 1px solid blue;
 }
 </style>
