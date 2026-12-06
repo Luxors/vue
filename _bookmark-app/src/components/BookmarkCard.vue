@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { ref, computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import type { Bookmark } from '@/types';
@@ -11,6 +11,7 @@ import defaultBookmarkImage from '@/assets/images/bookmark.jpg';
 import IconTrash from '@/components/IconTrash.vue';
 import IconLink from '@/components/IconLink.vue';
 import BaseButton from '@/components/BaseButton.vue';
+import PopupConfirm from '@/components/PopupConfirm.vue';
 
 const { id, category_id, title, image } = defineProps<Bookmark>();
 
@@ -18,14 +19,25 @@ const route = useRoute();
 const router = useRouter();
 const bookmarkStore = useBookmarkStore();
 
+const isConfirmVisible = ref(false);
+
 const bookmarkRoute = computed(() => {
   const category = typeof route.params.alias === 'string' ? route.params.alias : '';
   return category ? { name: 'bookmark', params: { category, bookmark: id } } : null;
 });
 
+function toggleConfirmVisible() {
+  isConfirmVisible.value = !isConfirmVisible.value;
+}
+
 function openBookmark() {
   if (!bookmarkRoute.value) return;
   router.push(bookmarkRoute.value);
+}
+
+function deleteBookmark() {
+  bookmarkStore.deleteBookmark(id, category_id);
+  isConfirmVisible.value = false;
 }
 </script>
 
@@ -34,7 +46,7 @@ function openBookmark() {
     <img :src="image || defaultBookmarkImage" :alt="title" class="bookmark-card__image" />
     <h4 class="bookmark-card__title">{{ title }}</h4>
     <footer class="bookmark-card__footer">
-      <BaseButton bordered @click="() => bookmarkStore.deleteBookmark(id, category_id)">
+      <BaseButton bordered @click="toggleConfirmVisible">
         <template #icon>
           <IconTrash />
         </template>
@@ -46,6 +58,12 @@ function openBookmark() {
       </BaseButton>
     </footer>
   </article>
+  <PopupConfirm
+    :is-popup-visible="isConfirmVisible"
+    text="Delete bookmark?"
+    @confirm="deleteBookmark"
+    @cancel="toggleConfirmVisible"
+  />
 </template>
 
 <style scoped>
