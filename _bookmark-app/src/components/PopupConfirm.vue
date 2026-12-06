@@ -13,17 +13,19 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <Teleport to="body">
-    <div v-if="isPopupVisible" class="backdroop">
-      <div class="popup">
-        <p class="popup__text">{{ text }}</p>
-        <div class="popup__actions">
-          <BaseButton label="Confirm" @click="emit('confirm')" />
-          <BaseButton label="Cancel" @click="emit('cancel')" />
+  <Transition name="fade">
+    <Teleport to="body">
+      <div v-if="isPopupVisible" class="backdroop">
+        <div class="popup">
+          <p class="popup__text">{{ text }}</p>
+          <div class="popup__actions">
+            <BaseButton label="Confirm" @click="emit('confirm')" />
+            <BaseButton label="Cancel" @click="emit('cancel')" />
+          </div>
         </div>
       </div>
-    </div>
-  </Teleport>
+    </Teleport>
+  </Transition>
 </template>
 
 <style scoped>
@@ -57,5 +59,15 @@ const emit = defineEmits<{
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.5s ease;
 }
 </style>
