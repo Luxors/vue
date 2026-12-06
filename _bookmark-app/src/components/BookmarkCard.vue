@@ -59,7 +59,7 @@ function deleteBookmark() {
     </footer>
   </article>
   <PopupConfirm
-    :is-popup-visible="isConfirmVisible"
+    :is-popup-confirm-visible="isConfirmVisible"
     text="Delete bookmark?"
     @confirm="deleteBookmark"
     @cancel="toggleConfirmVisible"
