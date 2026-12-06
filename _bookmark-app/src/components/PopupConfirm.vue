@@ -19,19 +19,6 @@ const emit = defineEmits<{
       <BaseButton label="Cancel" @click="emit('cancel')" />
     </div>
   </BasePopup>
-  <!-- <Transition name="fade">
-    <Teleport to="body">
-      <div v-if="isPopupVisible" class="backdroop">
-        <div class="popup">
-          <p class="popup__text">{{ text }}</p>
-          <div class="popup__actions">
-            <BaseButton label="Confirm" @click="emit('confirm')" />
-            <BaseButton label="Cancel" @click="emit('cancel')" />
-          </div>
-        </div>
-      </div>
-    </Teleport>
-  </Transition> -->
 </template>
 
 <style scoped>
