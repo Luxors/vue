@@ -83,9 +83,6 @@ watch(
   gap: 2rem;
 }
 
-.category-header__caption {
-}
-
 .category-header__form {
   display: flex;
   align-items: center;

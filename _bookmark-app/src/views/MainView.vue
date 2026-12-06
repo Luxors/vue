@@ -18,10 +18,10 @@ function logout() {
 <template>
   <div class="app">
     <aside class="app__aside">
-      <div>
+      <header class="app-aside__header">
         <ProfileAvatar />
         <BaseButton label="Logout" @click="logout" />
-      </div>
+      </header>
       <CategoriesList />
     </aside>
     <main class="app__main">
@@ -46,8 +46,12 @@ function logout() {
 .app__aside {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding-block: 4rem;
+  padding-top: 4rem;
+  overflow-y: hidden;
+}
+
+.app-aside__header {
+  margin-bottom: 2rem;
 }
 
 .profile-avatar {
@@ -55,6 +59,9 @@ function logout() {
 }
 
 .app__main {
-  padding-block: 4rem;
+  display: flex;
+  flex-direction: column;
+  padding-top: 4rem;
+  overflow: hidden;
 }
 </style>

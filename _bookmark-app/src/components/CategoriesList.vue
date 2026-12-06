@@ -25,7 +25,7 @@ onMounted(async () => {
       </RouterLink>
     </li>
   </ul>
-  <BaseButton @click="store.createCategory">
+  <BaseButton @click="store.createCategory" class="categories-add">
     <template #icon>
       <IconPlus />
     </template>
@@ -36,11 +36,13 @@ onMounted(async () => {
 .categories-list {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
+  margin-bottom: auto;
+  overflow-y: auto;
 }
 
 .categories-list__link {
-  font-size: 0.875rem;
+  font-size: 1rem;
   text-transform: capitalize;
   transition: all 0.5s;
 }
@@ -53,5 +55,10 @@ onMounted(async () => {
 .categories-list__link--active {
   font-size: 1.5rem;
   font-weight: 700;
+}
+
+.categories-add {
+  flex-shrink: 0;
+  margin-top: 1.5rem;
 }
 </style>

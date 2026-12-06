@@ -60,14 +60,22 @@ function addBookmark() {
 
 .bookmark-add__inner {
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 0.5rem;
+  width: 100%;
 }
 
 .bookmark-add__form {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex: 1;
   gap: 0.5rem;
+}
+
+.bookmark-add__form .base-input {
+  flex: 1;
+  width: 1px;
 }
 </style>

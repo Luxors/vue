@@ -42,9 +42,9 @@ watch(
 
 <template>
   <CategoryHeader v-if="category" :category="category" />
-  <div>
+  <div class="category__bookmarks">
     <BookmarkSort :option="bookmarkStore.activeSort" @sort="sortBookmarks" />
-    <div v-if="bookmarkStore.bookmarks.length" class="category__bookmarks">
+    <div v-if="bookmarkStore.bookmarks.length" class="category__bookmarks__list">
       <BookmarkCard
         v-for="bookmark in bookmarkStore.bookmarks"
         :key="bookmark.id"
@@ -59,9 +59,20 @@ watch(
 </template>
 
 <style scoped>
+.category-header {
+  flex-shrink: 0;
+}
+
 .category__bookmarks {
+  display: flex;
+  flex-direction: column;
+  overflow-y: hidden;
+}
+
+.category__bookmarks__list {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1.5rem;
+  overflow-y: auto;
 }
 </style>
