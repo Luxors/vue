@@ -11,7 +11,7 @@ import defaultBookmarkImage from '@/assets/images/bookmark.jpg';
 import IconTrash from '@/components/IconTrash.vue';
 import IconLink from '@/components/IconLink.vue';
 import BaseButton from '@/components/BaseButton.vue';
-import PopupConfirm from '@/components/PopupConfirm.vue';
+import BookmarkDeleteConfirmPopup from '@/components/BookmarkDeleteConfirmPopup.vue';
 
 const { id, category_id, title, image } = defineProps<Bookmark>();
 
@@ -58,7 +58,7 @@ function deleteBookmark() {
       </BaseButton>
     </footer>
   </article>
-  <PopupConfirm
+  <BookmarkDeleteConfirmPopup
     :is-popup-confirm-visible="isConfirmVisible"
     text="Delete bookmark?"
     @confirm="deleteBookmark"
