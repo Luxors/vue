@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const { isPopupVisible, text } = defineProps<{
   isPopupVisible: boolean;
-  text: string;
+  text?: string;
 }>();
 </script>
 
@@ -10,7 +10,7 @@ const { isPopupVisible, text } = defineProps<{
     <Teleport to="body">
       <div v-if="isPopupVisible" class="backdroop">
         <div class="popup">
-          <p class="popup__text">{{ text }}</p>
+          <p v-if="text" class="popup__text">{{ text }}</p>
           <slot />
         </div>
       </div>

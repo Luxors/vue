@@ -13,7 +13,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <BasePopup :is-popup-visible="isPopupConfirmVisible" text="">
+  <BasePopup :is-popup-visible="isPopupConfirmVisible" text="Delete bookmark?">
     <div class="popup-confirm__actions">
       <BaseButton label="Confirm" @click="emit('confirm')" />
       <BaseButton label="Cancel" @click="emit('cancel')" />
