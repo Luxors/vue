@@ -3,8 +3,7 @@ import { onMounted } from 'vue';
 
 import { useCategoryStore } from '@/stores/categories.store.ts';
 
-import IconPlus from '@/components/IconPlus.vue';
-import BaseButton from '@/components/BaseButton.vue';
+import CategoryAddPopup from './CategoryAddPopup.vue';
 
 const store = useCategoryStore();
 
@@ -25,11 +24,7 @@ onMounted(async () => {
       </RouterLink>
     </li>
   </ul>
-  <BaseButton @click="store.createCategory" class="categories-add">
-    <template #icon>
-      <IconPlus />
-    </template>
-  </BaseButton>
+  <CategoryAddPopup />
 </template>
 
 <style scoped>

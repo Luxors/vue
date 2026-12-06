@@ -4,6 +4,7 @@ import { computed } from 'vue';
 export interface Props {
   label?: string;
   bordered?: boolean;
+  disabled?: boolean;
 }
 
 const props = defineProps<Props>();
@@ -11,11 +12,12 @@ const props = defineProps<Props>();
 const cssClasses = computed(() => ({
   'base-button--label': !!props.label,
   'base-button--bordered': !!props.bordered,
+  'base-button--disabled': !!props.disabled,
 }));
 </script>
 
 <template>
-  <button type="button" class="base-button" :class="cssClasses">
+  <button type="button" :disabled="disabled" class="base-button" :class="cssClasses">
     <slot name="icon" />
     <span v-if="label">{{ label }}</span>
   </button>
@@ -43,5 +45,10 @@ const cssClasses = computed(() => ({
 
 .base-button--bordered {
   border: 2px solid var(--color-bg);
+}
+
+.base-button--disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 </style>
